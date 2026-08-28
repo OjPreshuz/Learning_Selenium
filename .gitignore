@@ -1,0 +1,16 @@
+# Maven
+/target/
+
+# IDE
+/.idea/
+*.iml
+
+# VS Code workspace settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
