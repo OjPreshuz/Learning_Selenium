@@ -9,6 +9,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.By;
+import java.util.List;
 
 public class SelectDropdown {
     public static String browser = "chrome";
@@ -33,14 +34,26 @@ public class SelectDropdown {
     driver = new ChromeDriver();
     driver.get("https://practice.expandtesting.com/dropdown#google_vignette");
     driver.manage().window().maximize();
-    WebElement countryDropdown = driver.findElement(By.name("country"));
+    // WebElement countryDropdown = driver.findElement(By.name("country"));
+    // Select select = new Select(countryDropdown);
+    // select.selectByValue("AD");
+    // Thread.sleep(2000);
+    // select.selectByVisibleText("Andorra");
+    // Thread.sleep(2000);
+    // select.selectByIndex(6);
+    // Thread.sleep(2000);
+    // driver.close();
+
+    // MULTIPLE SELECT DROPDOWN by using select class "ID"
+    WebElement countryDropdown = driver.findElement(By.id("country"));
     Select select = new Select(countryDropdown);
-    select.selectByValue("AD");
+    select.selectByIndex(15);
     Thread.sleep(2000);
-    select.selectByVisibleText("Andorra");
-    Thread.sleep(2000);
-    select.selectByIndex(6);
-    Thread.sleep(2000);
-    driver.close();
+    List<WebElement> selectedOptions = select.getAllSelectedOptions();
+
+    for (WebElement option : selectedOptions) {
+        System.out.println(option.getText());
+    }
+
     }
 }
